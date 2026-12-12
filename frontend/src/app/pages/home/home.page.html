@@ -1,0 +1,18 @@
+<section class="home">
+  <header class="home__hero">
+    <p class="home__eyebrow">{{ now | date: 'EEEE d MMMM' : undefined : 'it-IT' }}</p>
+    <h1 class="home__clock">{{ now | date: 'HH:mm' }}</h1>
+    <p class="home__status" [class.home__status--offline]="isOffline()">
+      {{ statusLabel() }}
+    </p>
+  </header>
+
+  <div class="home__grid">
+    @for (item of shortcuts; track item.path) {
+      <a class="tile" [routerLink]="item.path">
+        <span class="tile__label">{{ item.label }}</span>
+        <span class="tile__hint">{{ item.hint }}</span>
+      </a>
+    }
+  </div>
+</section>

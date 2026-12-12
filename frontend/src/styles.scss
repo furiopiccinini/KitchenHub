@@ -1,0 +1,50 @@
+@import '@fontsource/fraunces/500.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/nunito-sans/400.css';
+@import '@fontsource/nunito-sans/600.css';
+@import '@fontsource/nunito-sans/700.css';
+
+:root {
+  --kh-bg: #eef2ef;
+  --kh-surface: #ffffff;
+  --kh-ink: #1c2a24;
+  --kh-muted: #5c6b63;
+  --kh-accent: #2f6f4e;
+  --kh-accent-soft: #d7ebe0;
+  --kh-danger: #a33b2a;
+  --kh-font-display: 'Fraunces', 'Palatino Linotype', Palatino, serif;
+  --kh-font-body: 'Nunito Sans', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--kh-font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--kh-ink);
+  background: var(--kh-bg);
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-touch-callout: none;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(47 111 78 / 45%);
+  outline-offset: 2px;
+}

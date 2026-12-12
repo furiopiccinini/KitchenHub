@@ -61,7 +61,8 @@ kitchen-hub/   (this repo)
 
 - Backend runtime: **Python 3.12**
 - MVP UI language: **Italian**
-- Kindle client: Silk ~73 — keep frontend builds conservative (Milestone 2)
+- Kindle client browser: **Firefox** (Amazon Appstore); Silk is best-effort only
+- Frontend: **Angular 19** PWA (see ADR 002)
 
 ## MVP delivery order
 

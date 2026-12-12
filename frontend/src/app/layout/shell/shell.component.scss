@@ -1,0 +1,116 @@
+.shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, rgb(47 111 78 / 14%), transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, rgb(196 149 74 / 12%), transparent 50%),
+    var(--kh-bg);
+}
+
+.topbar {
+  padding: 1rem 1.1rem 0.65rem;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  background:
+    linear-gradient(145deg, #3f8f63, #24563c 60%, #1b3d2c);
+  box-shadow: 0 8px 20px rgb(36 86 60 / 25%);
+}
+
+.topbar__name {
+  margin: 0;
+  font-family: var(--kh-font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--kh-ink);
+}
+
+.topbar__tag {
+  margin: 0;
+  color: var(--kh-muted);
+  font-size: 0.9rem;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin: 0.35rem 1rem 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  background: #f8e6e2;
+  color: #6f2b22;
+}
+
+.banner p {
+  margin: 0.2rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
+
+.banner__btn {
+  flex-shrink: 0;
+  min-height: 48px;
+  min-width: 96px;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #6f2b22;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell__main {
+  padding: 1.1rem 1.1rem 6.5rem;
+}
+
+.nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.2rem;
+  padding: 0.55rem 0.45rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+  background: rgb(255 255 255 / 92%);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgb(28 42 36 / 8%);
+}
+
+.nav__link {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0.35rem 0.2rem;
+  border-radius: 0.75rem;
+  color: var(--kh-muted);
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.nav__link--active {
+  color: var(--kh-accent);
+  background: var(--kh-accent-soft);
+}
+
+@media (min-width: 720px) {
+  .nav__link {
+    font-size: 0.85rem;
+  }
+}

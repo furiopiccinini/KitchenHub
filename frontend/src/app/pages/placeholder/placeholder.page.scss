@@ -1,0 +1,19 @@
+.placeholder {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.placeholder h1 {
+  margin: 0;
+  font-family: var(--kh-font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 600;
+}
+
+.placeholder p {
+  margin: 0;
+  color: var(--kh-muted);
+  font-size: 1.1rem;
+  line-height: 1.5;
+}

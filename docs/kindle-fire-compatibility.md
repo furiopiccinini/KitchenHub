@@ -19,12 +19,25 @@
 - The **KFTT / Android 4.0.3** string matches older Kindle Fire HD naming and may be a legacy/User-Agent artifact. Prefer a live feature probe from Silk over assuming Ice Cream Sandwich capabilities.
 - Wake Lock API, modern PWA install prompts, and ES2022-native Angular builds are **high risk** on this client. Milestone 2 must verify a built app in Silk on the LAN.
 
+## Recommended browser
+
+**Use Firefox from the Amazon Appstore** as the primary KitchenHub client on this tablet.
+
+| Option | Recommendation |
+| --- | --- |
+| **Firefox** (Amazon Appstore) | **Preferred** — usually the best modern engine available without sideloading Google Play |
+| Silk (built-in) | Fallback only; Chromium ~73 is too old for the Angular target |
+| Chrome | Only if Google Play / sideload is already set up — more friction than Firefox |
+| Random APK browsers | Avoid unless Firefox is unavailable |
+
+USB to the Mac is not required; install Firefox on the tablet, join the same Wi‑Fi, open `http://<iMac-IP>:4200/` (dev) or the served app URL.
+
 ## Browser & web platform
 
 | Check | How to verify | Result |
 | --- | --- | --- |
 | Default browser name/version | Silk About | Silk `73.7.5.3683.90.10` |
-| Alternative browsers available | Silk, Firefox, etc. | _TBD_ |
+| Alternative browsers available | Install **Firefox** from Amazon Appstore | Recommended |
 | JavaScript enabled | Simple page | Assume yes; confirm on LAN |
 | Viewport / responsive layout | Open KitchenHub UI | _TBD_ (Milestone 2) |
 | Service Worker support | Runtime check | _TBD_ — do not require for MVP core UX |

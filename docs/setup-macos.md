@@ -41,6 +41,20 @@ Then set in `.env`:
 DATABASE_URL=sqlite:////Users/Shared/KitchenHub/data/kitchenhub.db
 ```
 
+## Frontend (Milestone 2)
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Dev server listens on `0.0.0.0:4200` and proxies `/health` + `/api` to the backend on port 8000.
+
 ## Kindle Fire
 
-USB to the Mac is **not required**. Put the tablet on the same Wi‑Fi and open the LAN URL in Silk when the UI is available.
+USB to the Mac is **not required**.
+
+1. Install **Firefox** from the Amazon Appstore (preferred over Silk).
+2. Join the same Wi‑Fi as the iMac.
+3. Open `http://<iMac-IP>:4200/` in Firefox.

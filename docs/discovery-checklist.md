@@ -19,8 +19,9 @@ Use this list before scaffolding the application or installing new major tooling
 - [x] Fire software build recorded (`7.5.1_user_5182520`)
 - [x] MAC recorded for DHCP (`F0:A2:25:4A:F6:BF`)
 - [x] Default browser recorded (Silk `73.7.5.3683.90.10`)
-- [ ] Can open LAN URLs to the iMac
-- [ ] JavaScript / viewport sanity check on a KitchenHub page
+- [ ] Install Firefox from Amazon Appstore
+- [ ] Can open LAN URLs to the iMac in Firefox (`http://<ip>:4200/`)
+- [ ] JavaScript / viewport sanity check on KitchenHub home
 - [ ] Service Worker availability (yes/no)
 - [ ] Screen keep-awake options for cooking mode
 - [x] Results written into `kindle-fire-compatibility.md`

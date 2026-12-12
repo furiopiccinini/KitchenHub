@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Milestone **1 — Backend skeleton** ready locally (FastAPI + SQLite + Alembic + pytest + CI). Discovery docs are in `docs/`. MVP UI language: Italian.
+Milestone **2 — PWA shell** ready for LAN testing. Backend (M1) is ready. MVP UI language: Italian. On the Kindle Fire, use **Firefox** (Amazon Appstore), not Silk.
 
 ## Quick start (backend)
 
@@ -23,6 +23,16 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
 See [docs/setup-macos.md](docs/setup-macos.md) for host details.
+
+## Quick start (frontend)
+
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Open `http://<iMac-IP>:4200/` in Firefox on the Fire (backend must be running for the status indicator).
 
 ## Documentation
 
