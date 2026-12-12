@@ -1,0 +1,96 @@
+<section class="detail">
+  @if (loading()) {
+    <p class="muted">Caricamento…</p>
+  } @else if (error() || !recipe()) {
+    <p class="error">{{ error() || 'Errore' }}</p>
+    <a routerLink="/ricette">Torna alle ricette</a>
+  } @else {
+    @let r = recipe()!;
+    <header class="detail__header">
+      <div>
+        <p class="eyebrow">{{ r.category || 'Ricetta' }}</p>
+        <h1>{{ r.title }}</h1>
+        @if (r.description) {
+          <p class="lead">{{ r.description }}</p>
+        }
+      </div>
+      <div class="detail__actions">
+        <button type="button" class="btn btn--ghost" (click)="toggleFavorite()">
+          {{ r.is_favorite ? 'Preferita ★' : 'Preferisci' }}
+        </button>
+        <a class="btn btn--ghost" [routerLink]="['/ricette', r.id, 'modifica']">Modifica</a>
+        <a class="btn" [routerLink]="['/cucina']" [queryParams]="{ recipe: r.id }">Cucina</a>
+      </div>
+    </header>
+
+    <dl class="meta">
+      @if (r.servings) {
+        <div><dt>Porzioni</dt><dd>{{ r.servings }}</dd></div>
+      }
+      @if (r.prep_time_minutes != null) {
+        <div><dt>Prep</dt><dd>{{ r.prep_time_minutes }} min</dd></div>
+      }
+      @if (r.cook_time_minutes != null) {
+        <div><dt>Cottura</dt><dd>{{ r.cook_time_minutes }} min</dd></div>
+      }
+      @if (r.difficulty) {
+        <div><dt>Difficoltà</dt><dd>{{ r.difficulty }}</dd></div>
+      }
+      @if (r.cuisine) {
+        <div><dt>Cucina</dt><dd>{{ r.cuisine }}</dd></div>
+      }
+    </dl>
+
+    <section>
+      <h2>Ingredienti</h2>
+      <ul class="ingredients">
+        @for (item of r.ingredients; track item.id || item.sort_order) {
+          <li>
+            @if (item.quantity != null) {
+              <strong>{{ item.quantity }}{{ item.unit ? ' ' + item.unit : '' }}</strong>
+            }
+            {{ item.display_name }}
+            @if (item.notes) {
+              <span class="muted">({{ item.notes }})</span>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section>
+      <h2>Preparazione</h2>
+      <ol class="steps">
+        @for (step of r.steps; track step.id || step.sort_order) {
+          <li>
+            <p>{{ step.instruction }}</p>
+            @if (step.timer_seconds) {
+              <span class="timer">Timer {{ step.timer_seconds }} s</span>
+            }
+          </li>
+        }
+      </ol>
+    </section>
+
+    @if (r.personal_notes) {
+      <section>
+        <h2>Note</h2>
+        <p>{{ r.personal_notes }}</p>
+      </section>
+    }
+
+    @if (r.source_url) {
+      <p class="source">
+        Fonte:
+        <a [href]="r.source_url" target="_blank" rel="noopener noreferrer">
+          {{ r.source_name || r.source_url }}
+        </a>
+      </p>
+    }
+
+    <div class="detail__footer">
+      <button type="button" class="btn btn--ghost" (click)="duplicate()">Duplica</button>
+      <button type="button" class="btn btn--danger" (click)="remove()">Elimina</button>
+    </div>
+  }
+</section>

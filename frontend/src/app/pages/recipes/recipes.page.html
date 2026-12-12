@@ -1,0 +1,70 @@
+<section class="recipes">
+  <header class="recipes__header">
+    <div>
+      <h1>Ricette</h1>
+      <p>Archivio personale, sempre sulla rete di casa.</p>
+    </div>
+    <div class="recipes__actions">
+      <a class="btn btn--ghost" routerLink="/ricette/importa">Importa URL</a>
+      <a class="btn" routerLink="/ricette/nuova">Nuova</a>
+    </div>
+  </header>
+
+  <form class="toolbar" (ngSubmit)="reload()">
+    <input
+      class="field"
+      type="search"
+      name="q"
+      [(ngModel)]="query"
+      placeholder="Cerca per titolo o categoria"
+      aria-label="Cerca ricette"
+    />
+    <label class="check">
+      <input type="checkbox" [(ngModel)]="favoritesOnly" name="favorites" (change)="reload()" />
+      Solo preferite
+    </label>
+    <button class="btn btn--ghost" type="submit">Cerca</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Caricamento…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (recipes().length === 0) {
+    <p class="muted">Nessuna ricetta ancora. Creane una o importala da una pagina con Schema.org.</p>
+  } @else {
+    <ul class="list">
+      @for (recipe of recipes(); track recipe.id) {
+        <li>
+          <a class="card" [routerLink]="['/ricette', recipe.id]">
+            <div class="card__top">
+              <h2>{{ recipe.title }}</h2>
+              <button
+                type="button"
+                class="star"
+                [class.star--on]="recipe.is_favorite"
+                (click)="toggleFavorite(recipe, $event)"
+                [attr.aria-label]="recipe.is_favorite ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'"
+              >
+                ★
+              </button>
+            </div>
+            <p class="card__meta">
+              @if (recipe.category) {
+                <span>{{ recipe.category }}</span>
+              }
+              @if (recipe.prep_time_minutes != null || recipe.cook_time_minutes != null) {
+                <span>
+                  {{ (recipe.prep_time_minutes || 0) + (recipe.cook_time_minutes || 0) }} min
+                </span>
+              }
+              @if (recipe.servings) {
+                <span>{{ recipe.servings }} porzioni</span>
+              }
+            </p>
+          </a>
+        </li>
+      }
+    </ul>
+  }
+</section>

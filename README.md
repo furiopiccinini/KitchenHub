@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Milestone **2 — PWA shell** ready for LAN testing. Backend (M1) is ready. MVP UI language: Italian. On the Kindle Fire, use **Firefox** (Amazon Appstore), not Silk.
+Milestone **3 — Ricettario** in progress/ready for use. CRUD ricette, preferiti, import JSON-LD con revisione. UI in Italian; on the Fire use **Firefox**.
 
 ## Quick start (backend)
 

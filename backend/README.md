@@ -29,8 +29,19 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 pytest
 ```
 
+## Recipes API (Milestone 3)
+
+- `GET/POST /api/v1/recipes`
+- `GET/PUT/DELETE /api/v1/recipes/{id}`
+- `POST /api/v1/recipes/import-url` → preview only (review, then `POST /recipes`)
+- `POST /api/v1/recipes/{id}/duplicate`
+- `PATCH /api/v1/recipes/{id}/favorite`
+- `GET /api/v1/ingredients/search?q=`
+
+After pulling migrations: `alembic upgrade head`.
+
 ## Notes
 
-- Domain logic stays in `app/services/` (added as features land).
+- Domain logic stays in `app/services/`.
 - Do not commit SQLite files or `.env`.
 - Household data directory for production: `/Users/Shared/KitchenHub/`.

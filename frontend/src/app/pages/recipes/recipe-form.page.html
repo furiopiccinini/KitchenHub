@@ -1,0 +1,185 @@
+<section class="form-page">
+  <header>
+    <h1>
+      @if (mode() === 'import') {
+        Importa da URL
+      } @else if (mode() === 'edit') {
+        Modifica ricetta
+      } @else {
+        Nuova ricetta
+      }
+    </h1>
+    <a routerLink="/ricette">Annulla</a>
+  </header>
+
+  @if (mode() === 'import') {
+    <div class="import-box">
+      <p>
+        Incolla l’URL di una pagina con dati Recipe Schema.org/JSON-LD. Controlla sempre il
+        risultato prima di salvare.
+      </p>
+      <input
+        class="field"
+        type="url"
+        [(ngModel)]="importUrlValue"
+        name="importUrl"
+        placeholder="https://…"
+      />
+      <button class="btn" type="button" (click)="runImport()" [disabled]="loading()">
+        {{ loading() ? 'Estrazione…' : 'Estrai bozza' }}
+      </button>
+    </div>
+  }
+
+  @if (warnings().length) {
+    <ul class="warnings">
+      @for (warning of warnings(); track warning) {
+        <li>{{ warning }}</li>
+      }
+    </ul>
+  }
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (mode() !== 'import' || form.title) {
+    <form class="form" (ngSubmit)="save()">
+      <label>
+        Titolo
+        <input class="field" name="title" [(ngModel)]="form.title" required />
+      </label>
+
+      <label>
+        Descrizione
+        <textarea class="field" name="description" rows="3" [(ngModel)]="form.description"></textarea>
+      </label>
+
+      <div class="grid">
+        <label>
+          Porzioni
+          <input class="field" type="number" name="servings" [(ngModel)]="form.servings" min="1" />
+        </label>
+        <label>
+          Prep (min)
+          <input
+            class="field"
+            type="number"
+            name="prep"
+            [(ngModel)]="form.prep_time_minutes"
+            min="0"
+          />
+        </label>
+        <label>
+          Cottura (min)
+          <input
+            class="field"
+            type="number"
+            name="cook"
+            [(ngModel)]="form.cook_time_minutes"
+            min="0"
+          />
+        </label>
+        <label>
+          Difficoltà
+          <input class="field" name="difficulty" [(ngModel)]="form.difficulty" />
+        </label>
+        <label>
+          Categoria
+          <input class="field" name="category" [(ngModel)]="form.category" />
+        </label>
+        <label>
+          Cucina
+          <input class="field" name="cuisine" [(ngModel)]="form.cuisine" />
+        </label>
+      </div>
+
+      <div class="grid">
+        <label>
+          Fonte
+          <input class="field" name="source_name" [(ngModel)]="form.source_name" />
+        </label>
+        <label>
+          URL fonte
+          <input class="field" name="source_url" [(ngModel)]="form.source_url" />
+        </label>
+      </div>
+
+      <label class="check">
+        <input type="checkbox" name="favorite" [(ngModel)]="form.is_favorite" />
+        Segna come preferita
+      </label>
+
+      <section>
+        <div class="section-head">
+          <h2>Ingredienti</h2>
+          <button class="btn btn--ghost" type="button" (click)="addIngredient()">Aggiungi</button>
+        </div>
+        @for (item of form.ingredients; track $index; let i = $index) {
+          <div class="row">
+            <input
+              class="field"
+              placeholder="Nome"
+              [(ngModel)]="item.display_name"
+              [name]="'ing-name-' + i"
+            />
+            <input
+              class="field"
+              type="number"
+              placeholder="Qtà"
+              [(ngModel)]="item.quantity"
+              [name]="'ing-qty-' + i"
+            />
+            <input
+              class="field"
+              placeholder="Unità"
+              [(ngModel)]="item.unit"
+              [name]="'ing-unit-' + i"
+            />
+            <button class="btn btn--ghost" type="button" (click)="removeIngredient(i)">✕</button>
+          </div>
+        }
+      </section>
+
+      <section>
+        <div class="section-head">
+          <h2>Passaggi</h2>
+          <button class="btn btn--ghost" type="button" (click)="addStep()">Aggiungi</button>
+        </div>
+        @for (step of form.steps; track $index; let i = $index) {
+          <div class="step-row">
+            <textarea
+              class="field"
+              rows="2"
+              placeholder="Istruzione"
+              [(ngModel)]="step.instruction"
+              [name]="'step-' + i"
+            ></textarea>
+            <input
+              class="field"
+              type="number"
+              placeholder="Timer (s)"
+              [(ngModel)]="step.timer_seconds"
+              [name]="'timer-' + i"
+            />
+            <button class="btn btn--ghost" type="button" (click)="removeStep(i)">✕</button>
+          </div>
+        }
+      </section>
+
+      <label>
+        Note personali
+        <textarea
+          class="field"
+          rows="3"
+          name="notes"
+          [(ngModel)]="form.personal_notes"
+        ></textarea>
+      </label>
+
+      <button class="btn" type="submit" [disabled]="saving() || loading()">
+        {{ saving() ? 'Salvataggio…' : 'Salva ricetta' }}
+      </button>
+    </form>
+  }
+</section>
