@@ -11,7 +11,15 @@ from app.core.config import get_settings
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import create_app
-from app.models import AppMeta, Ingredient, Recipe, RecipeIngredient, RecipeStep  # noqa: F401
+from app.models import (  # noqa: F401
+    AppMeta,
+    Ingredient,
+    Recipe,
+    RecipeIngredient,
+    RecipeStep,
+    ShoppingItem,
+    ShoppingList,
+)
 
 
 @pytest.fixture()

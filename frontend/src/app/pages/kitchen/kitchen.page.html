@@ -1,0 +1,78 @@
+<section class="kitchen" [class.kitchen--active]="!!recipe()">
+  @if (!recipe()) {
+    <header>
+      <h1>Modalità cucina</h1>
+      <p>Scegli una ricetta: un passo alla volta, testo grande, timer sul dispositivo.</p>
+    </header>
+
+    <div class="picker">
+      <select class="field" [(ngModel)]="selectedRecipeId" name="recipeId">
+        <option [ngValue]="null">Seleziona ricetta…</option>
+        @for (item of catalog(); track item.id) {
+          <option [ngValue]="item.id">{{ item.title }}</option>
+        }
+      </select>
+      <button class="btn" type="button" (click)="loadSelected()" [disabled]="!selectedRecipeId">
+        Inizia
+      </button>
+    </div>
+
+    @if (catalog().length === 0) {
+      <p class="muted">
+        Nessuna ricetta ancora.
+        <a routerLink="/ricette/nuova">Creane una</a>
+      </p>
+    }
+  } @else {
+    @let r = recipe()!;
+    @let step = currentStep();
+
+    <div class="kitchen__top">
+      <p class="eyebrow">{{ r.title }}</p>
+      <p class="progress">{{ progressLabel() }}</p>
+      <button class="linkish" type="button" (click)="recipe.set(null)">Cambia ricetta</button>
+    </div>
+
+    @if (loading()) {
+      <p class="muted">Caricamento…</p>
+    } @else if (error()) {
+      <p class="error">{{ error() }}</p>
+    } @else if (!step) {
+      <p class="muted">Questa ricetta non ha passaggi.</p>
+    } @else {
+      <article class="step-card">
+        <p class="step-text">{{ step.instruction }}</p>
+      </article>
+
+      @if ((step.timer_seconds || 0) > 0 || remainingSeconds() > 0) {
+        <div class="timer" [class.timer--done]="remainingSeconds() === 0">
+          <p class="timer__value">{{ formatTime(remainingSeconds()) }}</p>
+          <div class="timer__actions">
+            @if (!timerRunning()) {
+              <button class="btn" type="button" (click)="startTimer()" [disabled]="remainingSeconds() === 0">
+                Avvia timer
+              </button>
+            } @else {
+              <button class="btn btn--ghost" type="button" (click)="pauseTimer()">Pausa</button>
+            }
+            <button class="btn btn--ghost" type="button" (click)="resetTimer()">Reset</button>
+          </div>
+        </div>
+      }
+
+      <div class="nav-steps">
+        <button class="btn btn--ghost" type="button" (click)="prev()" [disabled]="stepIndex() === 0">
+          Indietro
+        </button>
+        <button
+          class="btn"
+          type="button"
+          (click)="next()"
+          [disabled]="stepIndex() >= r.steps.length - 1"
+        >
+          Avanti
+        </button>
+      </div>
+    }
+  }
+</section>

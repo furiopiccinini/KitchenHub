@@ -4,6 +4,7 @@ import { finalize } from 'rxjs';
 
 import { Recipe } from '../../core/models/recipe';
 import { RecipesService } from '../../core/services/recipes.service';
+import { ShoppingService } from '../../core/services/shopping.service';
 
 @Component({
   selector: 'app-recipe-detail-page',
@@ -16,10 +17,12 @@ export class RecipeDetailPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly recipesApi = inject(RecipesService);
+  private readonly shoppingApi = inject(ShoppingService);
 
   readonly recipe = signal<Recipe | null>(null);
   readonly loading = signal(true);
   readonly error = signal<string | null>(null);
+  readonly notice = signal<string | null>(null);
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -54,6 +57,23 @@ export class RecipeDetailPage implements OnInit {
     }
     this.recipesApi.duplicate(current.id).subscribe({
       next: (copy) => void this.router.navigate(['/ricette', copy.id]),
+    });
+  }
+
+  addToShopping(): void {
+    const current = this.recipe();
+    if (!current) {
+      return;
+    }
+    this.notice.set(null);
+    this.shoppingApi.addRecipeToPrimaryList(current.id).subscribe({
+      next: (result) => {
+        this.notice.set(
+          `Spesa aggiornata: +${result.added} ingredienti` +
+            (result.skipped ? `, ${result.skipped} già presenti` : ''),
+        );
+      },
+      error: () => this.notice.set('Impossibile aggiornare la lista della spesa'),
     });
   }
 

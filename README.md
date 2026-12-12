@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Milestone **3 — Ricettario** in progress/ready for use. CRUD ricette, preferiti, import JSON-LD con revisione. UI in Italian; on the Fire use **Firefox**.
+Milestone **4 — Cucina + spesa** ready for daily use. Step-by-step cooking with client timers, shared shopping list with polling, add-from-recipe. UI in Italian; on the Fire use **Firefox**.
 
 ## Quick start (backend)
 

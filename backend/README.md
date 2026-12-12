@@ -38,6 +38,13 @@ pytest
 - `PATCH /api/v1/recipes/{id}/favorite`
 - `GET /api/v1/ingredients/search?q=`
 
+### Shopping API (Milestone 4)
+
+- `GET/POST /api/v1/shopping-lists`
+- `GET/POST /api/v1/shopping-lists/{id}/items`
+- `PATCH/DELETE /api/v1/shopping-items/{id}`
+- `POST /api/v1/shopping-lists/{id}/from-recipe/{recipe_id}`
+
 After pulling migrations: `alembic upgrade head`.
 
 ## Notes

@@ -1,0 +1,71 @@
+<section class="shopping">
+  <header>
+    <div>
+      <h1>Lista della spesa</h1>
+      <p>{{ list()?.name || 'Spesa di casa' }} · aggiornamento automatico ogni pochi secondi</p>
+    </div>
+    <button class="btn btn--ghost" type="button" (click)="clearChecked()">Pulisci spuntati</button>
+  </header>
+
+  <form class="composer" (ngSubmit)="addItem()">
+    <input
+      class="field"
+      name="name"
+      [(ngModel)]="newName"
+      placeholder="Aggiungi articolo"
+      required
+    />
+    <input
+      class="field field--qty"
+      type="number"
+      name="qty"
+      [(ngModel)]="newQty"
+      placeholder="Qtà"
+    />
+    <input
+      class="field field--unit"
+      name="unit"
+      [(ngModel)]="newUnit"
+      placeholder="Unità"
+    />
+    <button class="btn" type="submit">Aggiungi</button>
+  </form>
+
+  @if (loading()) {
+    <p class="muted">Caricamento…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else if (items().length === 0) {
+    <p class="muted">Lista vuota. Aggiungi qualcosa o importa gli ingredienti da una ricetta.</p>
+  } @else {
+    <ul class="list">
+      @for (item of items(); track item.id) {
+        <li [class.checked]="item.is_checked">
+          <button
+            type="button"
+            class="check"
+            (click)="toggle(item)"
+            [attr.aria-pressed]="item.is_checked"
+            [attr.aria-label]="item.is_checked ? 'Segna da comprare' : 'Segna comprato'"
+          >
+            {{ item.is_checked ? '✓' : '' }}
+          </button>
+          <div class="body">
+            <p class="name">
+              @if (item.quantity != null) {
+                <strong>{{ item.quantity }}{{ item.unit ? ' ' + item.unit : '' }}</strong>
+              }
+              {{ item.display_name }}
+            </p>
+            @if (item.notes) {
+              <p class="notes">{{ item.notes }}</p>
+            }
+          </div>
+          <button type="button" class="remove" (click)="remove(item)" aria-label="Elimina">
+            ✕
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

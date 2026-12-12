@@ -19,8 +19,12 @@
           {{ r.is_favorite ? 'Preferita ★' : 'Preferisci' }}
         </button>
         <a class="btn btn--ghost" [routerLink]="['/ricette', r.id, 'modifica']">Modifica</a>
+        <button type="button" class="btn btn--ghost" (click)="addToShopping()">Alla spesa</button>
         <a class="btn" [routerLink]="['/cucina']" [queryParams]="{ recipe: r.id }">Cucina</a>
       </div>
+      @if (notice()) {
+        <p class="notice">{{ notice() }}</p>
+      }
     </header>
 
     <dl class="meta">

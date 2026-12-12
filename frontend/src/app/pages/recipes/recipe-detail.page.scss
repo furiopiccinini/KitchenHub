@@ -114,3 +114,9 @@
 .error {
   color: var(--kh-danger);
 }
+
+.notice {
+  margin: 0;
+  color: var(--kh-accent);
+  font-weight: 600;
+}
