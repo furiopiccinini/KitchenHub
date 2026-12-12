@@ -72,6 +72,60 @@
   font-size: 0.95rem;
 }
 
+.spotlight {
+  display: grid;
+  gap: 0.25rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(135deg, #2f6f4e, #1f4d36);
+  color: #f5faf7;
+  text-decoration: none;
+}
+
+.spotlight__label {
+  font-size: 0.85rem;
+  opacity: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.spotlight__title {
+  font-family: var(--kh-font-display);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.spotlight__cta {
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+
+.favorites h2 {
+  margin: 0 0 0.55rem;
+  font-family: var(--kh-font-display);
+  font-size: 1.2rem;
+}
+
+.favorites ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.favorites a {
+  display: block;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.85rem;
+  background: var(--kh-surface);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: inset 0 0 0 1px rgb(28 42 36 / 8%);
+  font-weight: 600;
+}
+
 @media (min-width: 720px) {
   .home__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));

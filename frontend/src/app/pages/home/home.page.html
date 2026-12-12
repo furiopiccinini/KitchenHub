@@ -1,7 +1,7 @@
 <section class="home">
   <header class="home__hero">
-    <p class="home__eyebrow">{{ now | date: 'EEEE d MMMM' : undefined : 'it-IT' }}</p>
-    <h1 class="home__clock">{{ now | date: 'HH:mm' }}</h1>
+    <p class="home__eyebrow">{{ now() | date: 'EEEE d MMMM' : undefined : 'it-IT' }}</p>
+    <h1 class="home__clock">{{ now() | date: 'HH:mm' }}</h1>
     <p class="home__status" [class.home__status--offline]="isOffline()">
       {{ statusLabel() }}
     </p>
@@ -11,8 +11,35 @@
     @for (item of shortcuts; track item.path) {
       <a class="tile" [routerLink]="item.path">
         <span class="tile__label">{{ item.label }}</span>
-        <span class="tile__hint">{{ item.hint }}</span>
+        <span class="tile__hint">
+          @if (item.path === '/spesa') {
+            {{ shoppingHint() }}
+          } @else {
+            {{ item.hint }}
+          }
+        </span>
       </a>
     }
   </div>
+
+  @if (cookingRecipe(); as cooking) {
+    <a class="spotlight" [routerLink]="['/cucina']" [queryParams]="{ recipe: cooking.id }">
+      <span class="spotlight__label">In preparazione</span>
+      <span class="spotlight__title">{{ cooking.title }}</span>
+      <span class="spotlight__cta">Riprendi cucina</span>
+    </a>
+  }
+
+  @if (favorites().length) {
+    <section class="favorites">
+      <h2>Preferite</h2>
+      <ul>
+        @for (recipe of favorites(); track recipe.id) {
+          <li>
+            <a [routerLink]="['/ricette', recipe.id]">{{ recipe.title }}</a>
+          </li>
+        }
+      </ul>
+    </section>
+  }
 </section>

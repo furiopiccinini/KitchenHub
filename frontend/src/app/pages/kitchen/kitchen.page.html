@@ -30,7 +30,16 @@
     <div class="kitchen__top">
       <p class="eyebrow">{{ r.title }}</p>
       <p class="progress">{{ progressLabel() }}</p>
-      <button class="linkish" type="button" (click)="recipe.set(null)">Cambia ricetta</button>
+      <button class="linkish" type="button" (click)="clearRecipe()">Cambia ricetta</button>
+      @if (wakeLockActive()) {
+        <p class="wake wake--on">Schermo tenuto attivo</p>
+      } @else if (!wakeLockSupported()) {
+        <p class="wake">
+          Su questo browser tieni lo schermo acceso dalle impostazioni del tablet.
+        </p>
+      } @else {
+        <p class="wake">Keep-awake non attivo (normale se il browser lo blocca).</p>
+      }
     </div>
 
     @if (loading()) {

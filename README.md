@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Milestone **4 — Cucina + spesa** ready for daily use. Step-by-step cooking with client timers, shared shopping list with polling, add-from-recipe. UI in Italian; on the Fire use **Firefox**.
+Domestic MVP polish ready: home summaries, cooking wake-lock/fallback, recipes + shopping + kitchen mode. UI in Italian; on the Fire use **Firefox**. Next: Milestone 5 (music).
 
 ## Quick start (backend)
 

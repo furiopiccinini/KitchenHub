@@ -59,6 +59,17 @@
   min-height: 44px;
 }
 
+.wake {
+  margin: 0.35rem 0 0;
+  color: var(--kh-muted);
+  font-size: 0.9rem;
+}
+
+.wake--on {
+  color: var(--kh-accent);
+  font-weight: 600;
+}
+
 .step-card {
   padding: 1.4rem 1.2rem;
   border-radius: 1.2rem;

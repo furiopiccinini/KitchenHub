@@ -8,10 +8,12 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Subscription, finalize } from 'rxjs';
+import { finalize } from 'rxjs';
 
 import { Recipe, RecipeSummary } from '../../core/models/recipe';
+import { CookingSessionService } from '../../core/services/cooking-session.service';
 import { RecipesService } from '../../core/services/recipes.service';
+import { WakeLockService } from '../../core/services/wake-lock.service';
 
 @Component({
   selector: 'app-kitchen-page',
@@ -23,7 +25,8 @@ import { RecipesService } from '../../core/services/recipes.service';
 export class KitchenPage implements OnInit, OnDestroy {
   private readonly route = inject(ActivatedRoute);
   private readonly recipesApi = inject(RecipesService);
-  private timerSub: Subscription | null = null;
+  private readonly wakeLock = inject(WakeLockService);
+  private readonly cookingSession = inject(CookingSessionService);
   private intervalId: ReturnType<typeof setInterval> | null = null;
 
   readonly catalog = signal<RecipeSummary[]>([]);
@@ -33,6 +36,8 @@ export class KitchenPage implements OnInit, OnDestroy {
   readonly error = signal<string | null>(null);
   readonly remainingSeconds = signal(0);
   readonly timerRunning = signal(false);
+  readonly wakeLockActive = this.wakeLock.active;
+  readonly wakeLockSupported = this.wakeLock.supported;
 
   selectedRecipeId: number | null = null;
 
@@ -66,6 +71,7 @@ export class KitchenPage implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.clearTimer();
+    void this.wakeLock.release();
   }
 
   loadSelected(): void {
@@ -73,6 +79,13 @@ export class KitchenPage implements OnInit, OnDestroy {
       return;
     }
     this.loadRecipe(this.selectedRecipeId);
+  }
+
+  clearRecipe(): void {
+    this.recipe.set(null);
+    this.cookingSession.setActiveRecipe(null);
+    this.clearTimer();
+    void this.wakeLock.release();
   }
 
   loadRecipe(id: number): void {
@@ -86,7 +99,9 @@ export class KitchenPage implements OnInit, OnDestroy {
       .subscribe({
         next: (recipe) => {
           this.recipe.set(recipe);
+          this.cookingSession.setActiveRecipe(recipe.id);
           this.syncTimerFromStep();
+          void this.wakeLock.request();
         },
         error: () => this.error.set('Ricetta non disponibile'),
       });
@@ -153,8 +168,6 @@ export class KitchenPage implements OnInit, OnDestroy {
       clearInterval(this.intervalId);
       this.intervalId = null;
     }
-    this.timerSub?.unsubscribe();
-    this.timerSub = null;
     if (resetRunning) {
       this.timerRunning.set(false);
     }
