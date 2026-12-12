@@ -45,6 +45,15 @@ pytest
 - `PATCH/DELETE /api/v1/shopping-items/{id}`
 - `POST /api/v1/shopping-lists/{id}/from-recipe/{recipe_id}`
 
+### Music API (Milestone 5)
+
+- `GET /api/v1/music/status`
+- `GET /api/v1/music/providers`
+- `GET/POST /api/v1/music/stations`
+- `POST /api/v1/music/play|pause|next`
+
+Playback audio runs in the browser; the API stores shared station + play state.
+
 After pulling migrations: `alembic upgrade head`.
 
 ## Notes

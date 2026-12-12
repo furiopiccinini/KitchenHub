@@ -62,7 +62,7 @@ export class HomePage implements OnInit, OnDestroy {
     { path: '/ricette', label: 'Ricette', hint: 'Consulta e gestisci' },
     { path: '/cucina', label: 'Cucina', hint: 'Passo dopo passo' },
     { path: '/spesa', label: 'Spesa', hint: 'Lista condivisa' },
-    { path: '/musica', label: 'Musica', hint: 'In arrivo' },
+    { path: '/musica', label: 'Musica', hint: 'Radio e stream' },
   ] as const;
 
   ngOnInit(): void {

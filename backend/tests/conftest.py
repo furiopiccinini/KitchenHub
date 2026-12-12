@@ -14,6 +14,8 @@ from app.main import create_app
 from app.models import (  # noqa: F401
     AppMeta,
     Ingredient,
+    MusicPlaybackState,
+    MusicStation,
     Recipe,
     RecipeIngredient,
     RecipeStep,

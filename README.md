@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Domestic MVP polish ready: home summaries, cooking wake-lock/fallback, recipes + shopping + kitchen mode. UI in Italian; on the Fire use **Firefox**. Next: Milestone 5 (music).
+Milestone **5 — Musica (radio/stream)** ready: station catalog, play/pause/next sync, HTML5 playback on the client. Navidrome/Spotify deferred. UI in Italian; on the Fire use **Firefox**.
 
 ## Quick start (backend)
 

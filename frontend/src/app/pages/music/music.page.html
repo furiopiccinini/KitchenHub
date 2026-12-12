@@ -1,0 +1,53 @@
+<section class="music">
+  <header>
+    <h1>Musica</h1>
+    <p>Radio e stream URL. Il tablet riproduce l’audio in locale; Navidrome/Spotify arriveranno dopo.</p>
+  </header>
+
+  <audio #audioEl preload="none"></audio>
+
+  <div class="now">
+    <p class="now__label">In ascolto</p>
+    <p class="now__title">{{ status()?.station?.name || 'Nessuna stazione' }}</p>
+    <div class="now__actions">
+      <button class="btn" type="button" (click)="togglePlay()">
+        {{ status()?.is_playing ? 'Pausa' : 'Play' }}
+      </button>
+      <button class="btn btn--ghost" type="button" (click)="next()">Avanti</button>
+    </div>
+    @if (localPlaying()) {
+      <p class="ok">Audio attivo su questo dispositivo</p>
+    }
+  </div>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <section>
+    <h2>Stazioni</h2>
+    @if (loading()) {
+      <p class="muted">Caricamento…</p>
+    } @else {
+      <ul class="stations">
+        @for (station of stations(); track station.id) {
+          <li>
+            <button type="button" class="station" (click)="playStation(station)">
+              <span class="station__name">{{ station.name }}</span>
+              <span class="station__meta">{{ station.category || station.provider }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <section class="custom">
+    <h2>Aggiungi stream</h2>
+    <form class="custom__form" (ngSubmit)="addCustom()">
+      <input class="field" name="name" [(ngModel)]="customName" placeholder="Nome" />
+      <input class="field" name="url" [(ngModel)]="customUrl" placeholder="https://…/stream.mp3" />
+      <button class="btn" type="submit">Salva e ascolta</button>
+    </form>
+  </section>
+</section>

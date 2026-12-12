@@ -1,0 +1,142 @@
+.music {
+  display: grid;
+  gap: 1.35rem;
+  max-width: 48rem;
+}
+
+.music h1 {
+  margin: 0;
+  font-family: var(--kh-font-display);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+}
+
+.music > header p,
+.muted {
+  margin: 0.35rem 0 0;
+  color: var(--kh-muted);
+}
+
+.now {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(145deg, #1f4d36, #2f6f4e);
+  color: #f4faf7;
+}
+
+.now__label {
+  margin: 0;
+  opacity: 0.8;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.now__title {
+  margin: 0;
+  font-family: var(--kh-font-display);
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+
+.now__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.ok {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.music h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--kh-font-display);
+  font-size: 1.25rem;
+}
+
+.stations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.station {
+  width: 100%;
+  display: grid;
+  gap: 0.2rem;
+  min-height: 64px;
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.95rem;
+  background: var(--kh-surface);
+  box-shadow: inset 0 0 0 1px rgb(28 42 36 / 8%);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.station__name {
+  font-weight: 700;
+}
+
+.station__meta {
+  color: var(--kh-muted);
+  font-size: 0.9rem;
+}
+
+.custom__form {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.field {
+  min-height: 48px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgb(28 42 36 / 14%);
+  border-radius: 0.85rem;
+  background: var(--kh-surface);
+  font: inherit;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: #fff;
+  color: var(--kh-accent);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.now .btn {
+  background: #fff;
+  color: var(--kh-accent);
+}
+
+.now .btn--ghost,
+.btn--ghost {
+  background: rgb(255 255 255 / 18%);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 35%);
+}
+
+.custom .btn {
+  background: var(--kh-accent);
+  color: #fff;
+}
+
+.error {
+  color: var(--kh-danger);
+}
