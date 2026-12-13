@@ -48,3 +48,14 @@ Interactive docs (development): `/docs`
 | POST | `/api/v1/music/next` |
 
 Audio playback happens in the browser. The API stores shared station/play state.
+
+## Assistant (optional / local-first)
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/api/v1/assistant/status` | Local tools / cloud / Alexa flags |
+| POST | `/api/v1/assistant/ask` | Deterministic local suggestions |
+| POST | `/api/v1/assistant/confirm` | Required before write actions |
+
+Cloud LLM and Alexa remain off unless explicitly configured. See `docs/alexa-feasibility.md`.
+

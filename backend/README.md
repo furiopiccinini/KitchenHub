@@ -54,6 +54,12 @@ pytest
 
 Playback audio runs in the browser; the API stores shared station + play state.
 
+### Assistant API (Milestone 6 local)
+
+- `GET /api/v1/assistant/status`
+- `POST /api/v1/assistant/ask`
+- `POST /api/v1/assistant/confirm` (required for mutations)
+
 After pulling migrations: `alembic upgrade head`.
 
 ## Notes

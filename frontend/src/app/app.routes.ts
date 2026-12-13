@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 
+import { AssistantPage } from './pages/assistant/assistant.page';
 import { ShellComponent } from './layout/shell/shell.component';
 import { HomePage } from './pages/home/home.page';
 import { KitchenPage } from './pages/kitchen/kitchen.page';
@@ -24,6 +25,7 @@ export const routes: Routes = [
       { path: 'cucina', component: KitchenPage },
       { path: 'spesa', component: ShoppingPage },
       { path: 'musica', component: MusicPage },
+      { path: 'assistente', component: AssistantPage },
       { path: 'impostazioni', component: SettingsPage },
     ],
   },

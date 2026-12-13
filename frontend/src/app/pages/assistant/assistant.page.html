@@ -1,0 +1,60 @@
+<section class="assistant">
+  <header>
+    <h1>Assistente</h1>
+    <p>
+      Strumenti locali sul ricettario e sulla spesa.
+      @if (status(); as s) {
+        Cloud AI: {{ s.cloud_ai ? 'on' : 'off' }} · Alexa: {{ s.alexa ? 'on' : 'off' }}
+      }
+    </p>
+  </header>
+
+  <form class="ask" (ngSubmit)="ask()">
+    <textarea
+      class="field"
+      name="message"
+      rows="3"
+      [(ngModel)]="message"
+      placeholder="Es. cosa posso cucinare con uova e latte"
+    ></textarea>
+    <button class="btn" type="submit" [disabled]="busy()">Chiedi</button>
+  </form>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+  @if (notice()) {
+    <p class="ok">{{ notice() }}</p>
+  }
+  @if (reply()) {
+    <p class="reply">{{ reply() }}</p>
+  }
+
+  @if (suggestions().length) {
+    <section>
+      <h2>Ricette suggerite</h2>
+      <ul>
+        @for (item of suggestions(); track item.id) {
+          <li>
+            <a [routerLink]="['/ricette', item.id]">{{ item.title }}</a>
+            <span class="muted">match: {{ item.matched_ingredients.join(', ') }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+
+  @if (actions().length) {
+    <section>
+      <h2>Azioni da confermare</h2>
+      @for (action of actions(); track action.id) {
+        <div class="action">
+          <p>{{ action.summary }}</p>
+          <button class="btn" type="button" (click)="confirm(action)" [disabled]="busy()">
+            Conferma
+          </button>
+        </div>
+      }
+    </section>
+  }
+</section>

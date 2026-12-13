@@ -25,6 +25,16 @@ class Settings(BaseSettings):
     host: str = "0.0.0.0"
     port: int = 8000
 
+    # Optional cloud LLM (disabled unless key is set). Local tools always work.
+    ai_provider: str = "none"
+    ai_api_key: str = ""
+    ai_api_base: str = ""
+    alexa_enabled: bool = False
+
+    @property
+    def cloud_ai_enabled(self) -> bool:
+        return bool(self.ai_api_key.strip()) and self.ai_provider not in {"", "none"}
+
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]

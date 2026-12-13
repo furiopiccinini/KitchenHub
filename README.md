@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and internet rad
 
 ## Status
 
-Domestic MVP + radio are usable on the LAN. Release polish includes MIT license, backup/restore scripts, and macOS `launchd` helpers. Next: optional Alexa/AI (Milestone 6).
+Domestic MVP + radio are usable on the LAN. Release polish (MIT, backup, launchd) is in place. Milestone 6 starts with a **local assistant** (confirm-before-write); Alexa/cloud LLM stay optional and off by default.
 
 ## Quick start (backend)
 
