@@ -1,6 +1,6 @@
 # KitchenHub
 
-Local-first home hub for recipes, cooking mode, shopping lists, and (later) music.
+Local-first home hub for recipes, cooking mode, shopping lists, and internet radio.
 
 - **Host:** always-on Mac running a FastAPI backend + SQLite  
 - **Client:** touch-first Progressive Web App (Kindle Fire or any modern browser)  
@@ -8,7 +8,7 @@ Local-first home hub for recipes, cooking mode, shopping lists, and (later) musi
 
 ## Status
 
-Milestone **5 — Musica (radio/stream)** ready: station catalog, play/pause/next sync, HTML5 playback on the client. Navidrome/Spotify deferred. UI in Italian; on the Fire use **Firefox**.
+Domestic MVP + radio are usable on the LAN. Release polish includes MIT license, backup/restore scripts, and macOS `launchd` helpers. Next: optional Alexa/AI (Milestone 6).
 
 ## Quick start (backend)
 
@@ -39,21 +39,26 @@ Open `http://<iMac-IP>:4200/` in Firefox on the Fire (backend must be running fo
 | Doc | Purpose |
 | --- | --- |
 | [KitchenHub_Project_Spec_for_Cursor.md](KitchenHub_Project_Spec_for_Cursor.md) | Full project brief |
-| [docs/architecture.md](docs/architecture.md) | Initial architecture proposal |
-| [docs/host-inventory.md](docs/host-inventory.md) | iMac / macOS inventory |
-| [docs/kindle-fire-compatibility.md](docs/kindle-fire-compatibility.md) | Tablet browser survey |
-| [docs/discovery-checklist.md](docs/discovery-checklist.md) | Gate checklist before coding |
-| [docs/decisions/001-initial-stack.md](docs/decisions/001-initial-stack.md) | ADR: stack & packaging |
+| [docs/architecture.md](docs/architecture.md) | Architecture |
+| [docs/api.md](docs/api.md) | API overview |
+| [docs/setup-macos.md](docs/setup-macos.md) | Host setup |
+| [docs/backup-restore.md](docs/backup-restore.md) | Backup / restore |
+| [docs/host-inventory.md](docs/host-inventory.md) | iMac inventory |
+| [docs/kindle-fire-compatibility.md](docs/kindle-fire-compatibility.md) | Tablet browser notes |
+| [docs/decisions/](docs/decisions/) | Architecture decision records |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guide |
 
 ## Roadmap (summary)
 
-0. Discovery (host + tablet)  
-1. Backend skeleton (FastAPI, SQLite, tests, CI)  
+0. Discovery  
+1. Backend skeleton  
 2. Angular PWA shell  
-3. Recipes + URL import review  
-4. Cooking mode + shopping list → domestic MVP  
-5–7. Music, Alexa/AI (optional), release polish  
+3. Recipes + URL import  
+4. Cooking mode + shopping list  
+5. Music (radio/stream)  
+6. Alexa / AI (optional)  
+7. Release 1.0 polish & GitHub release  
 
 ## License
 
-To be confirmed (MIT proposed).
+[MIT](LICENSE)

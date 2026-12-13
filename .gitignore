@@ -57,7 +57,9 @@ data/
 backend/data/
 media/
 backups/
+/backups/
 logs/
+/logs/
 *.db
 *.db-journal
 *.db-wal

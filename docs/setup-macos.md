@@ -7,13 +7,14 @@ Target: macOS Monterey 12.x, **Python 3.12**, native install (no Docker for MVP)
 - Homebrew (optional but used here for Python 3.12)
 - Git
 - Node.js 20+ (for frontend Milestone 2)
+- `sqlite3` CLI (ships with macOS)
 
 ```bash
 brew install python@3.12
 python3.12 --version
 ```
 
-## Backend (Milestone 1)
+## Backend
 
 ```bash
 cd backend
@@ -41,7 +42,9 @@ Then set in `.env`:
 DATABASE_URL=sqlite:////Users/Shared/KitchenHub/data/kitchenhub.db
 ```
 
-## Frontend (Milestone 2)
+Run migrations again after pointing to the shared DB.
+
+## Frontend
 
 ```bash
 cd frontend
@@ -50,6 +53,27 @@ npm start
 ```
 
 Dev server listens on `0.0.0.0:4200` and proxies `/health` + `/api` to the backend on port 8000.
+
+For a static production build:
+
+```bash
+cd frontend
+npm run build
+```
+
+Serve `frontend/dist/frontend/browser` (or the Angular output folder) behind any static file server on the LAN later; during development `ng serve` is enough.
+
+## Always-on backend (launchd)
+
+See `infrastructure/macos/README.md`.
+
+## Backup / restore
+
+See `docs/backup-restore.md`.
+
+```bash
+./infrastructure/backup/backup-db.sh
+```
 
 ## Kindle Fire
 
