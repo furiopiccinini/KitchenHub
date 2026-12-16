@@ -11,6 +11,10 @@
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
 
+# Local project briefs / private specs (not for the public repo)
+KitchenHub_Project_Spec_for_Cursor.md
+KitchenHub_AI_Foundation_Spec_for_Grok_Build.md
+
 # Env / secrets
 .env
 .env.local

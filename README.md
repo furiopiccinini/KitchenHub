@@ -52,7 +52,6 @@ Open `http://<host-ip>:4200/` from a device on the same LAN (Firefox recommended
 
 | Doc | Purpose |
 | --- | --- |
-| [KitchenHub_Project_Spec_for_Cursor.md](KitchenHub_Project_Spec_for_Cursor.md) | Full project brief |
 | [docs/architecture.md](docs/architecture.md) | Architecture |
 | [docs/api.md](docs/api.md) | API overview |
 | [docs/setup-macos.md](docs/setup-macos.md) | Host setup |
