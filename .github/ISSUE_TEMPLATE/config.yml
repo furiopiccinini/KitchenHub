@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Project brief
+    url: https://github.com/furiopiccinini/KitchenHub/blob/main/KitchenHub_Project_Spec_for_Cursor.md
+    about: Full product and architecture specification

@@ -3,12 +3,26 @@
 Local-first home hub for recipes, cooking mode, shopping lists, and internet radio.
 
 - **Host:** always-on Mac running a FastAPI backend + SQLite  
-- **Client:** touch-first Progressive Web App (Kindle Fire or any modern browser)  
+- **Client:** touch-first Progressive Web App (tablet / phone / desktop browser)  
 - **Principle:** useful without Alexa, AI, or proprietary cloud services
 
 ## Status
 
-Domestic MVP + radio are usable on the LAN. Release polish (MIT, backup, launchd) is in place. Milestone 6 starts with a **local assistant** (confirm-before-write); Alexa/cloud LLM stay optional and off by default.
+**v0.1.0** — public MVP. Domestic features + radio + local assistant. Alexa/cloud LLM remain optional and off by default.
+
+## Screenshots
+
+| Home | Recipes |
+| --- | --- |
+| ![Home](docs/screenshots/home.png) | ![Recipes](docs/screenshots/recipes.png) |
+
+| Cooking | Shopping |
+| --- | --- |
+| ![Cooking](docs/screenshots/cooking.png) | ![Shopping](docs/screenshots/shopping.png) |
+
+| Music |
+| --- |
+| ![Music](docs/screenshots/music.png) |
 
 ## Quick start (backend)
 
@@ -22,7 +36,7 @@ mkdir -p data && alembic upgrade head
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-See [docs/setup-macos.md](docs/setup-macos.md) for host details.
+See [docs/setup-macos.md](docs/setup-macos.md) for host details and launchd.
 
 ## Quick start (frontend)
 
@@ -32,7 +46,7 @@ npm install
 npm start
 ```
 
-Open `http://<iMac-IP>:4200/` in Firefox on the Fire (backend must be running for the status indicator).
+Open `http://<host-ip>:4200/` from a device on the same LAN (Firefox recommended on Fire tablets).
 
 ## Documentation
 
@@ -42,22 +56,17 @@ Open `http://<iMac-IP>:4200/` in Firefox on the Fire (backend must be running fo
 | [docs/architecture.md](docs/architecture.md) | Architecture |
 | [docs/api.md](docs/api.md) | API overview |
 | [docs/setup-macos.md](docs/setup-macos.md) | Host setup |
+| [docs/network-options.md](docs/network-options.md) | LAN networking alternatives |
 | [docs/backup-restore.md](docs/backup-restore.md) | Backup / restore |
-| [docs/host-inventory.md](docs/host-inventory.md) | iMac inventory |
-| [docs/kindle-fire-compatibility.md](docs/kindle-fire-compatibility.md) | Tablet browser notes |
+| [docs/release-notes-v0.1.0.md](docs/release-notes-v0.1.0.md) | v0.1.0 notes |
 | [docs/decisions/](docs/decisions/) | Architecture decision records |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Contribution guide |
 
 ## Roadmap (summary)
 
-0. Discovery  
-1. Backend skeleton  
-2. Angular PWA shell  
-3. Recipes + URL import  
-4. Cooking mode + shopping list  
-5. Music (radio/stream)  
-6. Alexa / AI (optional)  
-7. Release 1.0 polish & GitHub release  
+0–5. Discovery → MVP domestico + radio  
+6. Assistente locale (Alexa/cloud LLM opzionali)  
+7. Release pubblica `v0.1.0`
 
 ## License
 
